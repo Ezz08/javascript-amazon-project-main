@@ -29,6 +29,7 @@ export function renderOrderSummary() {
 
     cartsHtml += `
     <div class="cart-item-container
+    js-cart-item-container
      js-cart-item-container-${matchingProduct.id}">
           <div class="delivery-date">
             Delivery date: ${deliveryString}
@@ -44,14 +45,17 @@ export function renderOrderSummary() {
               <div class="product-price">
                 $${formatCurrency(matchingProduct.priceCents)}
               </div>
-              <div class="product-quantity">
+              <div class="product-quantity
+               js-product-quantity-${matchingProduct.id}">
                 <span>
                   Quantity: <span class="quantity-label">${cartItem.quantity}</span>
                 </span>
                 <span class="update-quantity-link link-primary">
                   Update
                 </span>
-                <span class="delete-quantity-link link-primary js-link-delete" data-product-id="${matchingProduct.id}">
+                <span class="delete-quantity-link link-primary js-link-delete
+                js-link-delete-${matchingProduct.id}"
+                data-product-id="${matchingProduct.id}">
                   Delete
                 </span>
               </div>
@@ -66,9 +70,6 @@ export function renderOrderSummary() {
           </div>
         </div>
     `
-
-    document.querySelector('.js-cart-container').
-      innerHTML = cartsHtml;
 
   });
 
@@ -113,6 +114,9 @@ export function renderOrderSummary() {
     return optionHtml;
   };
 
+  document.querySelector('.js-cart-container').
+    innerHTML = cartsHtml;
+
   document.querySelectorAll('.js-link-delete').
     forEach((link) => {
       link.addEventListener('click', () => {
@@ -121,10 +125,6 @@ export function renderOrderSummary() {
         renderOrderSummary();
         renderPaymentSummary();
 
-        const container =
-          document.querySelector(`.js-cart-item-container-${productId}`);
-
-        container.remove();
       });
     });
 
