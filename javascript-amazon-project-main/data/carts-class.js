@@ -1,14 +1,14 @@
 class Cart {
     cartsItems;
-    localStorageKey;
+    #localStorageKey;
 
     constructor(localStorageKey) {
-        this.localStorageKey = localStorageKey;
-        this.loadFromStorage();
+        this.#localStorageKey = localStorageKey;
+        this.#loadFromStorage();
     }
 
-    loadFromStorage() {
-        this.cartsItems = JSON.parse(localStorage.getItem(this.localStorageKey));
+    #loadFromStorage() {
+        this.cartsItems = JSON.parse(localStorage.getItem(this.#localStorageKey));
 
         if (!this.cartsItems) {
             this.cartsItems = [{
@@ -24,7 +24,7 @@ class Cart {
         }
     };
     saveToStorage() {
-        localStorage.setItem(this.localStorageKey, JSON.stringify(this.cartsItems));
+        localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartsItems));
 
     };
     addToCart(productId) {
