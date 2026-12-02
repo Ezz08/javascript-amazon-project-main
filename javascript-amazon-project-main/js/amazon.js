@@ -1,7 +1,10 @@
 import { carts, addToCart } from '../data/carts.js';
-import { products } from '../data/products.js';
-import {formatCurrency} from './utils/money.js';
+import { products, loadProducts } from '../data/products.js';
+import { formatCurrency } from './utils/money.js';
 
+loadProducts(renderProducts);
+
+function renderProducts() {
 let productHtml = ''
 
 products.forEach((product) => {
@@ -81,4 +84,4 @@ document.querySelectorAll('.js-add-to-cart').
 
     });
   });
-
+}
