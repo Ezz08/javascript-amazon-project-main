@@ -90,7 +90,6 @@ export function loadProducts(renderProducts) {
       }
       return new Product(productDetails);
     });
-
     console.log('load products');
     renderProducts();
   });
