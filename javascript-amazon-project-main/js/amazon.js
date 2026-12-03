@@ -1,11 +1,9 @@
 import { carts, addToCart } from '../data/carts.js';
-import { products, loadProducts } from '../data/products.js';
+import { products, loadProductsFetch } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
-loadProducts(renderProducts);
-
 function renderProducts() {
-let productHtml = ''
+let productHtml = '';
 
 products.forEach((product) => {
   productHtml += `
@@ -85,3 +83,9 @@ document.querySelectorAll('.js-add-to-cart').
     });
   });
 }
+
+loadProductsFetch()
+  .then(renderProducts)
+  .catch((error) => {
+    console.error('Failed to render products:', error);
+  });

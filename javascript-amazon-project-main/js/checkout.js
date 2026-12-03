@@ -1,25 +1,22 @@
 import { renderOrderSummary } from "./checkout/orderSummary.js";
 import { renderPaymentSummary } from "./checkout/paymentSummary.js";
-import { loadProducts } from '../data/products.js';
+import { loadProductsFetch } from '../data/products.js';
 import { loadCarts } from '../data/carts.js';
 //import '../data/backend-practice.js'
 //import '../data/carts-class.js';
 
 Promise.all([
-    new Promise((resolve) => {
-        loadProducts(() => {
-            resolve('value 1');
-        });
-    }),
+    loadProductsFetch(),
     new Promise((resolve) => {
         loadCarts(() => {
             resolve();
         });
     })
-]).then((value) =>{
-    console.log(value);
+]).then(() => {
     renderOrderSummary();
     renderPaymentSummary();
+}).catch((error) => {
+    console.error('Failed to load checkout data:', error);
 })
 
 /*
