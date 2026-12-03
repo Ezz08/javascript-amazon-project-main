@@ -6,13 +6,21 @@ import { loadCarts } from '../data/carts.js';
 //import '../data/carts-class.js';
 
 async function loadPage() {
-    await loadProductsFetch();
+    try {
 
-    await new Promise((resolve) => {
-        loadCarts(() => {
-            resolve();
-        })
-    });
+        //throw 'error1';
+        await loadProductsFetch();
+
+        await new Promise((resolve, reject) => {
+            //throw 'error2';
+            loadCarts(() => {
+                //reject('error3');
+                resolve();
+            })
+        });
+    } catch(error){
+        console.error('Failed to load checkout data:', error);
+    }
 
     renderOrderSummary();
     renderPaymentSummary();
