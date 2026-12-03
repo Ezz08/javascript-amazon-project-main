@@ -5,6 +5,22 @@ import { loadCarts } from '../data/carts.js';
 //import '../data/backend-practice.js'
 //import '../data/carts-class.js';
 
+async function loadPage() {
+    await loadProductsFetch();
+
+    await new Promise((resolve) => {
+        loadCarts(() => {
+            resolve();
+        })
+    });
+
+    renderOrderSummary();
+    renderPaymentSummary();
+};
+
+loadPage();
+
+/*
 Promise.all([
     loadProductsFetch(),
     new Promise((resolve) => {
@@ -18,6 +34,7 @@ Promise.all([
 }).catch((error) => {
     console.error('Failed to load checkout data:', error);
 })
+    */
 
 /*
 new Promise((resolve) => {
