@@ -70,6 +70,11 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
     saveToStorage();
 }
 
+export function emptyCart() {
+    carts = [];
+    saveToStorage();
+}
+
 export function loadCarts(renderProducts) {
   const xhr = new XMLHttpRequest();
 
